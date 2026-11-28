@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <!-- ヘッダー -->
+  <text x="40" y="78" font-size="44" font-weight="700" fill="#1565c0">idxファイルの分割：2²⁹行ごと</text>
+  <text x="40" y="128" font-size="22" fill="#333333">idxファイルは1行の大きさが決まっているので、分けてもポインタは要らない。場所は割り算で決まる。</text>
+
+  <!-- パネル -->
+  <rect x="40" y="165" width="480" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+  <rect x="540" y="165" width="540" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+  <rect x="1100" y="165" width="460" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+
+  <!-- ① -->
+  <text x="65" y="212" font-size="24" font-weight="700" fill="#222222">① idxファイルも分ける</text>
+  <text x="65" y="248" font-size="17" fill="#555555">1ファイルに入るのは 2²⁹行（約5.4億行）</text>
+
+  <rect x="80" y="270" width="400" height="200" rx="6" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+  <text x="100" y="304" font-size="20" font-weight="700" fill="#0d47a1">users.idx.0</text>
+  <g font-size="17" stroke-width="1.5">
+    <rect x="100" y="320" width="360" height="40" fill="#e3f2fd" stroke="#1565c0"/>
+    <rect x="100" y="360" width="360" height="40" fill="#e3f2fd" stroke="#1565c0"/>
+    <rect x="100" y="400" width="360" height="40" fill="#ffffff" stroke="#9e9e9e"/>
+    <text x="115" y="346" fill="#222222">0行目：インデックス 0（alice）</text>
+    <text x="115" y="386" fill="#222222">1行目：インデックス 1（bob）</text>
+    <text x="115" y="426" fill="#9e9e9e">… 2²⁹ − 1 行目まで</text>
+  </g>
+
+  <rect x="80" y="500" width="400" height="160" rx="6" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+  <text x="100" y="534" font-size="20" font-weight="700" fill="#0d47a1">users.idx.1</text>
+  <g font-size="17" stroke-width="1.5">
+    <rect x="100" y="550" width="360" height="40" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <rect x="100" y="590" width="360" height="40" fill="#ffffff" stroke="#9e9e9e"/>
+    <text x="115" y="576" fill="#e65100" font-weight="700">0行目：インデックス 2²⁹</text>
+    <text x="115" y="616" fill="#9e9e9e">…</text>
+  </g>
+
+  <g font-size="19" fill="#222222">
+    <text x="65" y="720">・行の中身はこれまでと同じ</text>
+    <text x="65" y="752">　（データファイル番号 ＋ 開始位置）</text>
+  </g>
+  <text x="65" y="810" font-size="17" fill="#555555">ファイル名 users.idx.0 などは仮</text>
+
+  <!-- ② -->
+  <text x="565" y="212" font-size="24" font-weight="700" fill="#222222">② 場所は割り算で決まる</text>
+
+  <rect x="580" y="240" width="480" height="200" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="600" y="276" font-size="20" font-weight="700" fill="#0d47a1">インデックス n の行を探す</text>
+  <g font-size="19" fill="#222222">
+    <text x="600" y="320">idxファイルの番号 ＝ n ÷ 2²⁹</text>
+    <text x="600" y="358">その中の行 ＝ n ÷ 2²⁹ の余り</text>
+    <text x="600" y="396">その行の位置 ＝ ヘッダー ＋ 行 × 6バイト</text>
+  </g>
+  <text x="600" y="428" font-size="16" fill="#555555">÷ と余りは、2のべき乗なのでビット演算で済む</text>
+
+  <text x="580" y="490" font-size="20" font-weight="700" fill="#222222">なぜ 2²⁹ 行か（1行6バイト）</text>
+  <g font-size="18" stroke-width="2">
+    <rect x="580" y="510" width="480" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="600" y="552" fill="#222222">2²⁹ × 6 ≒ 3.2GB → 4GBに収まる</text>
+    <rect x="580" y="595" width="480" height="70" rx="6" fill="#ffebee" stroke="#c62828"/>
+    <text x="600" y="637" fill="#222222">2³⁰ × 6 ≒ 6.4GB → 4GBを超える</text>
+  </g>
+  <text x="580" y="720" font-size="19" fill="#222222">2のべき乗のうち、4GBに入る最大が 2²⁹</text>
+  <text x="580" y="810" font-size="17" fill="#555555">6バイト ＝ ファイル番号2バイト ＋ 開始位置4バイト</text>
+
+  <!-- ③ -->
+  <text x="1125" y="212" font-size="24" font-weight="700" fill="#222222">③ ここまでの決定</text>
+
+  <rect x="1120" y="240" width="420" height="400" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <g font-size="18" fill="#222222">
+    <text x="1140" y="280">・1DB ＝ idx ＋ データ ＋ edgeファイル</text>
+    <text x="1140" y="324">・データファイル：1つ4GBまで</text>
+    <text x="1140" y="368">・idxファイル：1つ 2²⁹行まで</text>
+    <text x="1140" y="412">・idxの1行（6バイト）：データファイル</text>
+    <text x="1140" y="440">　番号（2バイト）＋ 開始位置（4バイト）</text>
+    <text x="1140" y="484">・キー数・辺の数・インデックス：</text>
+    <text x="1140" y="512">　4バイト（約42億まで）</text>
+    <text x="1140" y="556">・edgeファイル：1行8バイト（インデックス</text>
+    <text x="1140" y="584">　2つ）、1つ 2²⁸行まで（2GB）</text>
+  </g>
+
+  <rect x="1120" y="665" width="420" height="110" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1140" y="701" font-size="20" font-weight="700" fill="#e65100">未定</text>
+  <g font-size="18" fill="#222222">
+    <text x="1140" y="745">・バイト順</text>
+  </g>
+
+  <text x="1560" y="880" font-size="15" text-anchor="end" fill="#9e9e9e">ufodb_v0 設計資料</text>
+</svg>
