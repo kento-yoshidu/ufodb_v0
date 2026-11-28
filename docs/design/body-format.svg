@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef6c00"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <!-- ヘッダー -->
+  <text x="40" y="78" font-size="44" font-weight="700" fill="#1565c0">追記ログ方式：本体のバイナリフォーマット</text>
+  <text x="40" y="128" font-size="22" fill="#333333">キー文字列と辺だけを並べる。長さがばらばらのキーは、位置表を見て切り出す。</text>
+
+  <!-- パネル（左2列を1枚に） -->
+  <rect x="40" y="165" width="1040" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+  <rect x="1100" y="165" width="460" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+
+  <!-- ① ファイルの中身 -->
+  <text x="65" y="212" font-size="24" font-weight="700" fill="#222222">① ファイルの中身（例：a, bb, c を登録して MERGE a bb）</text>
+
+  <!-- 区画の名前 -->
+  <g text-anchor="middle">
+    <rect x="65" y="245" width="200" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="165" y="288" font-size="22" font-weight="700" fill="#0d47a1">ヘッダー</text>
+    <rect x="65" y="375" width="200" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="165" y="418" font-size="22" font-weight="700" fill="#0d47a1">位置表</text>
+    <rect x="65" y="525" width="200" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="165" y="568" font-size="22" font-weight="700" fill="#0d47a1">キー本体</text>
+    <rect x="65" y="665" width="200" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="165" y="708" font-size="22" font-weight="700" fill="#0d47a1">辺の一覧</text>
+  </g>
+
+  <!-- ファイルの先頭から末尾へ -->
+  <line x1="48" y1="245" x2="48" y2="728" stroke="#9e9e9e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="56" y="760" font-size="15" fill="#757575">ファイルの先頭 → 末尾</text>
+
+  <!-- 行1: ヘッダー -->
+  <g text-anchor="middle" stroke-width="1.5">
+    <rect x="300" y="245" width="140" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="440" y="245" width="100" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="540" y="245" width="100" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="640" y="245" width="100" height="70" fill="#ffffff" stroke="#757575"/>
+    <g font-size="24" font-weight="700" fill="#222222">
+      <text x="370" y="278">"UFDB"</text>
+      <text x="490" y="278">1</text>
+      <text x="590" y="278">3</text>
+      <text x="690" y="278">1</text>
+    </g>
+    <g font-size="15" fill="#555555">
+      <text x="370" y="303">目印</text>
+      <text x="490" y="303">バージョン</text>
+      <text x="590" y="303">キー数</text>
+      <text x="690" y="303">辺の数</text>
+    </g>
+  </g>
+  <text x="765" y="287" font-size="17" fill="#555555">ufodbのファイルか、何個あるか</text>
+
+  <!-- 行2: 位置表 -->
+  <g text-anchor="middle" stroke-width="1.5">
+    <rect x="300" y="375" width="90" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="390" y="375" width="90" height="70" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <rect x="480" y="375" width="90" height="70" fill="#ffffff" stroke="#757575"/>
+    <g font-size="24" font-weight="700" fill="#222222">
+      <text x="345" y="408">0</text>
+      <text x="435" y="408" fill="#e65100">1</text>
+      <text x="525" y="408">3</text>
+    </g>
+    <g font-size="15" fill="#555555">
+      <text x="345" y="433">a</text>
+      <text x="435" y="433" fill="#e65100">bb</text>
+      <text x="525" y="433">c</text>
+    </g>
+  </g>
+  <text x="595" y="417" font-size="17" fill="#555555">各キーが、キー本体の何バイト目から始まるか</text>
+
+  <!-- 位置表 → キー本体 -->
+  <g stroke="#555555" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="345" y1="447" x2="345" y2="517"/>
+    <line x1="525" y1="447" x2="607" y2="517"/>
+  </g>
+  <line x1="435" y1="447" x2="435" y2="517" stroke="#ef6c00" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- 行3: キー本体 -->
+  <g text-anchor="middle" stroke-width="1.5">
+    <rect x="300" y="525" width="90" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="390" y="525" width="90" height="70" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <rect x="480" y="525" width="90" height="70" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <rect x="570" y="525" width="90" height="70" fill="#ffffff" stroke="#757575"/>
+    <g font-size="24" font-weight="700" fill="#222222">
+      <text x="345" y="558">a</text>
+      <text x="435" y="558" fill="#e65100">b</text>
+      <text x="525" y="558" fill="#e65100">b</text>
+      <text x="615" y="558">c</text>
+    </g>
+    <g font-size="15" fill="#555555">
+      <text x="345" y="583">0バイト目</text>
+      <text x="435" y="583">1バイト目</text>
+      <text x="525" y="583">2バイト目</text>
+      <text x="615" y="583">3バイト目</text>
+    </g>
+  </g>
+  <text x="685" y="567" font-size="17" fill="#555555">全キーをつなげただけ。区切りはない</text>
+
+  <!-- 行4: 辺の一覧 -->
+  <g text-anchor="middle" stroke-width="1.5">
+    <rect x="300" y="665" width="90" height="70" fill="#ffffff" stroke="#757575"/>
+    <rect x="390" y="665" width="90" height="70" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <g font-size="24" font-weight="700" fill="#222222">
+      <text x="345" y="698">0</text>
+      <text x="435" y="698" fill="#e65100">1</text>
+    </g>
+    <g font-size="15" fill="#555555">
+      <text x="345" y="723">a</text>
+      <text x="435" y="723" fill="#e65100">bb</text>
+    </g>
+  </g>
+  <text x="505" y="707" font-size="17" fill="#555555">キーのインデックス（登録順）の組。a と bb を MERGE した</text>
+
+  <text x="300" y="810" font-size="17" fill="#555555">幅：キー数・辺の数・開始位置・インデックスはすべて4バイト（1ファイル4GBまで）</text>
+
+  <!-- ② 読むときの流れ -->
+  <text x="1125" y="212" font-size="24" font-weight="700" fill="#222222">② 読むときの流れ</text>
+
+  <g>
+    <rect x="1120" y="240" width="420" height="88" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="1140" y="274" font-size="20" font-weight="700" fill="#0d47a1">1. ヘッダーを読む</text>
+    <text x="1140" y="308" font-size="18" fill="#222222">→ キー3個・辺1本とわかる</text>
+
+    <rect x="1120" y="350" width="420" height="88" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="1140" y="384" font-size="20" font-weight="700" fill="#0d47a1">2. 位置表でキーを切り出す</text>
+    <text x="1140" y="418" font-size="18" fill="#222222">→ a は0〜1、bb は1〜3、c は3〜末尾</text>
+
+    <rect x="1120" y="460" width="420" height="88" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="1140" y="494" font-size="20" font-weight="700" fill="#0d47a1">3. 辺を unite する</text>
+    <text x="1140" y="528" font-size="18" fill="#222222">→ Union-Find が元どおりになる</text>
+  </g>
+  <g stroke="#555555" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="1330" y1="330" x2="1330" y2="343"/>
+    <line x1="1330" y1="440" x2="1330" y2="453"/>
+  </g>
+
+  <rect x="1120" y="575" width="420" height="120" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1140" y="611" font-size="20" font-weight="700" fill="#e65100">なぜ位置表が要るか</text>
+  <text x="1140" y="645" font-size="18" fill="#222222">キー本体の「abbc」だけでは、</text>
+  <text x="1140" y="675" font-size="18" fill="#222222">どこで切ればいいかわからない</text>
+
+  <g font-size="19" font-weight="700" fill="#1565c0">
+    <text x="1120" y="745">parent / size はファイルに置かない</text>
+    <text x="1120" y="779">→ 辺から作り直せるため</text>
+  </g>
+
+  <text x="1560" y="880" font-size="15" text-anchor="end" fill="#9e9e9e">ufodb_v0 設計資料</text>
+</svg>

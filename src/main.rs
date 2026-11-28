@@ -1,9 +1,17 @@
-use std::io::{self, BufRead};
+use std::io::{self, BufRead, IsTerminal};
 
 use clap::{Parser, Subcommand};
 use ufodb_v0::db::self;
 
 mod snapshot;
+
+const BANNER: &str = r"
+ _   _  _____   ___   ____   ____
+| | | ||  ___| / _ \ |  _ \ | __ )
+| | | || |_   | | | || | | ||  _ \
+| |_| ||  _|  | |_| || |_| || |_) |
+ \___/ |_|     \___/ |____/ |____/
+";
 
 #[derive(Parser)]
 struct Cli {
@@ -56,6 +64,12 @@ fn main() {
         }
     };
 
+    // パイプやリダイレクトで使うときは出力にAAを混ぜない
+    if io::stdout().is_terminal() {
+        println!("{BANNER}");
+        println!("ufodb v{} / db: {}\n", env!("CARGO_PKG_VERSION"), args.db);
+    }
+
     let mut lines = io::stdin().lock().lines();
 
     let db_name = args.db;
@@ -83,7 +97,7 @@ fn main() {
                         println!("{res}");
                     },
                     Commands::Delete { key } => {
-                        println!("DELETE");
+                        println!("{key}");
                     },
                     Commands::Same { key_a, key_b } => {
                         let res = db.get_mut(&db_name).unwrap().same(&key_a, &key_b);

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <!-- ヘッダー -->
+  <text x="40" y="78" font-size="44" font-weight="700" fill="#1565c0">ファイルに書く値の幅：4バイトか8バイトか</text>
+  <text x="40" y="128" font-size="22" fill="#333333">幅を大きくするほど表せる値は増えるが、1キーあたりのバイト数も増え、ファイルに入るキーは減る。</text>
+
+  <!-- パネル -->
+  <rect x="40" y="165" width="480" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+  <rect x="540" y="165" width="540" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+  <rect x="1100" y="165" width="460" height="680" rx="10" fill="#fafafa" stroke="#e0e0e0"/>
+
+  <!-- ① ファイルに書く4つの値 -->
+  <text x="65" y="212" font-size="24" font-weight="700" fill="#222222">① ファイルに書く4つの値</text>
+  <text x="65" y="248" font-size="17" fill="#555555">例：alice, bob, carol を登録して MERGE alice bob</text>
+
+  <!-- 表 -->
+  <g font-size="16" fill="#555555">
+    <text x="80" y="290">名前</text>
+    <text x="220" y="290">書く場所</text>
+    <text x="350" y="290">例</text>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="65" y="302" width="430" height="46" fill="#ffffff" stroke="#9e9e9e"/>
+    <rect x="65" y="348" width="430" height="46" fill="#ffffff" stroke="#9e9e9e"/>
+    <rect x="65" y="394" width="430" height="46" fill="#ffffff" stroke="#9e9e9e"/>
+    <rect x="65" y="440" width="430" height="46" fill="#ffffff" stroke="#9e9e9e"/>
+  </g>
+  <g font-size="18" fill="#222222">
+    <text x="80" y="332" font-weight="700">キー数</text>
+    <text x="220" y="332">ヘッダー</text>
+    <text x="350" y="332">3</text>
+    <text x="80" y="378" font-weight="700">辺の数</text>
+    <text x="220" y="378">ヘッダー</text>
+    <text x="350" y="378">1</text>
+    <text x="80" y="424" font-weight="700">開始位置</text>
+    <text x="220" y="424">位置表</text>
+    <text x="350" y="424">0, <tspan fill="#e65100" font-weight="700">5</tspan>, 8</text>
+    <text x="80" y="470" font-weight="700">インデックス</text>
+    <text x="220" y="470">辺の一覧</text>
+    <text x="350" y="470">0 <tspan fill="#e65100" font-weight="700">1</tspan></text>
+  </g>
+
+  <!-- 2つの違い -->
+  <g font-size="18" fill="#222222">
+    <text x="65" y="530"><tspan font-weight="700">インデックス</tspan>：何番目のキーか</text>
+    <text x="65" y="562"><tspan font-weight="700">開始位置</tspan>：キー本体の何バイト目から始まるか</text>
+  </g>
+
+  <!-- キー本体のバイト列 -->
+  <text x="65" y="610" font-size="17" fill="#555555">キー本体（文字列はそのままの長さで書く）</text>
+  <g text-anchor="middle" font-size="18" stroke-width="1.5">
+    <rect x="65" y="625" width="160" height="44" fill="#ffffff" stroke="#757575"/>
+    <rect x="225" y="625" width="96" height="44" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+    <rect x="321" y="625" width="160" height="44" fill="#ffffff" stroke="#757575"/>
+    <text x="145" y="654" fill="#222222">alice</text>
+    <text x="273" y="654" fill="#e65100" font-weight="700">bob</text>
+    <text x="401" y="654" fill="#222222">carol</text>
+  </g>
+  <g font-size="16" fill="#555555">
+    <text x="65" y="694">0</text>
+    <text x="225" y="694" fill="#e65100" font-weight="700">5</text>
+    <text x="321" y="694">8</text>
+  </g>
+  <g font-size="16" fill="#555555">
+    <text x="65" y="740">インデックスは 0, 1, 2…と1ずつ増える</text>
+    <text x="65" y="768">開始位置は 前のキーの長さぶん増える</text>
+  </g>
+  <text x="65" y="815" font-size="17" fill="#555555">bob は インデックス1、開始位置5</text>
+
+  <!-- ② 4バイトか8バイトか -->
+  <text x="565" y="212" font-size="24" font-weight="700" fill="#222222">② 4バイトか8バイトか</text>
+
+  <rect x="580" y="240" width="230" height="200" rx="6" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+  <text x="600" y="278" font-size="22" font-weight="700" fill="#424242">4バイト</text>
+  <g font-size="17" fill="#222222">
+    <text x="600" y="316">表せるのは約42億まで</text>
+    <text x="600" y="356">1キーあたり</text>
+    <text x="600" y="384">4 + 10 + 8</text>
+    <text x="600" y="420" font-weight="700">= 22バイト</text>
+  </g>
+
+  <rect x="830" y="240" width="230" height="200" rx="6" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+  <text x="850" y="278" font-size="22" font-weight="700" fill="#424242">8バイト</text>
+  <g font-size="17" fill="#222222">
+    <text x="850" y="316">事実上無制限</text>
+    <text x="850" y="356">1キーあたり</text>
+    <text x="850" y="384">8 + 10 + 16</text>
+    <text x="850" y="420" font-weight="700">= 34バイト</text>
+  </g>
+  <text x="580" y="470" font-size="16" fill="#555555">1キーあたり = 開始位置 + キー本体（平均10バイトの例）+ 辺</text>
+
+  <rect x="580" y="500" width="480" height="230" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="600" y="536" font-size="20" font-weight="700" fill="#e65100">4バイトだと、ファイルは4GBまで</text>
+  <g font-size="18" fill="#222222">
+    <text x="600" y="576">開始位置はバイト数なので、</text>
+    <text x="600" y="606">4バイトでは4GBより先を指せない</text>
+    <text x="600" y="660">4GB ÷ 22バイト ≒ 約1.9億キー</text>
+  </g>
+  <text x="600" y="700" font-size="16" fill="#555555">キーが長いほど、入るキーは減る</text>
+
+  <text x="580" y="790" font-size="19" font-weight="700" fill="#1565c0">入るキー数 ≒ ファイルの上限 ÷ 1キーあたりのバイト数</text>
+
+  <!-- ③ ufodbでは -->
+  <text x="1125" y="212" font-size="24" font-weight="700" fill="#222222">③ 決定：すべて4バイト</text>
+
+  <rect x="1120" y="240" width="420" height="170" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="1140" y="276" font-size="20" font-weight="700" fill="#0d47a1">決定</text>
+  <g font-size="18" fill="#222222">
+    <text x="1140" y="314">1ファイル4GBまで</text>
+    <text x="1140" y="348">4つの値はすべて4バイト</text>
+    <text x="1140" y="386" font-weight="700" fill="#0d47a1">→ キー平均10バイトで約1.9億キー</text>
+  </g>
+
+  <text x="1125" y="460" font-size="20" font-weight="700" fill="#222222">それで困らない理由</text>
+  <g font-size="18" fill="#222222">
+    <text x="1125" y="500">・2億キーをメモリに載せるだけで</text>
+    <text x="1125" y="530">　数十GB要る。先にメモリが限界</text>
+    <text x="1125" y="574">・足りなくなったら、8バイト版を</text>
+    <text x="1125" y="604">　バージョン2として足せる</text>
+  </g>
+  <text x="1125" y="646" font-size="16" fill="#555555">ZIPも4GB上限から、あとで8バイト版（ZIP64）を足した</text>
+
+  <text x="1125" y="810" font-size="17" fill="#555555">ヘッダーのバージョンの幅は別に決める</text>
+
+  <text x="1560" y="880" font-size="15" text-anchor="end" fill="#9e9e9e">ufodb_v0 設計資料</text>
+</svg>
